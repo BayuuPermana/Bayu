@@ -1,0 +1,41 @@
+{
+  "_client-B_6YTW71.js": {
+    "file": "assets/client-B_6YTW71.js",
+    "name": "client",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "components/WorkSnapshotModal.tsx": {
+    "file": "assets/WorkSnapshotModal-B631DJ48.js",
+    "name": "WorkSnapshotModal",
+    "src": "components/WorkSnapshotModal.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "data/htmlReplicas.ts"
+    ]
+  },
+  "data/htmlReplicas.ts": {
+    "file": "assets/htmlReplicas-GyeO6eBi.js",
+    "name": "htmlReplicas",
+    "src": "data/htmlReplicas.ts",
+    "isDynamicEntry": true
+  },
+  "index.html": {
+    "file": "assets/app-BdnFTySn.js",
+    "name": "app",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "_client-B_6YTW71.js",
+      "components/WorkSnapshotModal.tsx"
+    ],
+    "css": [
+      "assets/app-g3nqRkOS.css"
+    ]
+  }
+}
