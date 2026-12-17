@@ -1,6 +1,6 @@
 {
-  "_client-B_6YTW71.js": {
-    "file": "assets/client-B_6YTW71.js",
+  "_client-DWsRGYjM.js": {
+    "file": "assets/client-DWsRGYjM.js",
     "name": "client",
     "isDynamicEntry": true,
     "imports": [
@@ -8,7 +8,7 @@
     ]
   },
   "components/WorkSnapshotModal.tsx": {
-    "file": "assets/WorkSnapshotModal-B631DJ48.js",
+    "file": "assets/WorkSnapshotModal-BGK4BX6u.js",
     "name": "WorkSnapshotModal",
     "src": "components/WorkSnapshotModal.tsx",
     "isDynamicEntry": true,
@@ -26,16 +26,16 @@
     "isDynamicEntry": true
   },
   "index.html": {
-    "file": "assets/app-BdnFTySn.js",
+    "file": "assets/app-Cp9Ssp_4.js",
     "name": "app",
     "src": "index.html",
     "isEntry": true,
     "dynamicImports": [
-      "_client-B_6YTW71.js",
+      "_client-DWsRGYjM.js",
       "components/WorkSnapshotModal.tsx"
     ],
     "css": [
-      "assets/app-g3nqRkOS.css"
+      "assets/app-rYF0Geqy.css"
     ]
   }
 }
