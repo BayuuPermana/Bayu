@@ -9,7 +9,7 @@ const App = () => {
     useScrollToHash();
 
     return (
-        <div className="min-h-screen bg-white transition-colors duration-300 dark:bg-[#0a0a0a] text-gray-900 dark:text-gray-100 font-sans selection:bg-purple-500/30">
+        <div className="min-h-[100dvh] bg-[#fafafa] transition-colors duration-200 dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-emerald-500/20">
             <Navigation theme={theme} toggleTheme={toggleTheme} />
             <Outlet />
         </div>

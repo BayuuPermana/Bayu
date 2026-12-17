@@ -11,7 +11,6 @@ interface CodeBlockProps {
 const CodeBlock: React.FC<CodeBlockProps> = ({ children, className }) => {
     const [copied, setCopied] = useState(false);
 
-    // Extract language from className (e.g., 'language-javascript')
     const match = /language-(\w+)/.exec(className || '');
     const language = match ? match[1] : '';
 
@@ -28,14 +27,15 @@ const CodeBlock: React.FC<CodeBlockProps> = ({ children, className }) => {
         <div className="relative group/code my-6">
             <div className="absolute right-3 top-3 z-10 transition-opacity opacity-0 group-hover/code:opacity-100">
                 <button
+                    type="button"
                     onClick={onCopy}
-                    className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/20 transition-all backdrop-blur-sm"
+                    className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-800 active:scale-[0.98] transition-transform cursor-pointer"
                     aria-label="Copy code"
                 >
                     {copied ? (
                         <>
-                            <Check size={14} className="text-green-500" />
-                            <span className="text-green-500">Copied!</span>
+                            <Check size={14} className="text-emerald-600 dark:text-emerald-400" />
+                            <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
                         </>
                     ) : (
                         <>
@@ -46,21 +46,21 @@ const CodeBlock: React.FC<CodeBlockProps> = ({ children, className }) => {
                 </button>
             </div>
             {language && (
-                <div className="absolute left-4 -top-3 px-2 py-0.5 rounded-md bg-gray-200 dark:bg-zinc-800 text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-zinc-700 z-10 shadow-sm">
+                <div className="absolute left-4 -top-3 px-2 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800 text-[10px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 z-10">
                     {language}
                 </div>
             )}
-            <div className="rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden text-sm">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden text-sm">
                 <SyntaxHighlighter
                     language={language}
                     style={vscDarkPlus}
                     customStyle={{
                         margin: 0,
                         padding: '1.5rem',
-                        backgroundColor: '#1E1E1E', // VS Code Dark background
+                        backgroundColor: '#1E1E1E',
                     }}
                     wrapLines={true}
-                    showLineNumbers={false} // Clean look by default
+                    showLineNumbers={false}
                 >
                     {String(children).replace(/\n$/, '')}
                 </SyntaxHighlighter>

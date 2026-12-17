@@ -8,10 +8,12 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { id: 'home', label: 'Home' },
+    { id: 'recognition', label: 'Recognition' },
+    { id: 'contributions', label: 'Contributions' },
+    { id: 'projects', label: 'Projects' },
     { id: 'about', label: 'About' },
     { id: 'stack', label: 'Stack' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' }
+    { id: 'contact', label: 'Contact' },
 ];
 
 const SectionHUD: React.FC = () => {
@@ -20,8 +22,8 @@ const SectionHUD: React.FC = () => {
     useEffect(() => {
         const observerOptions = {
             root: null,
-            rootMargin: '-40% 0px -40% 0px', // Trigger when section is roughly in the middle
-            threshold: 0
+            rootMargin: '-40% 0px -40% 0px',
+            threshold: 0,
         };
 
         const handleIntersect = (entries: IntersectionObserverEntry[]) => {
@@ -43,29 +45,34 @@ const SectionHUD: React.FC = () => {
     }, []);
 
     return (
-        <div className="fixed right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-4 items-end">
+        <div className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-3.5 items-end">
             {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                     <button
                         key={item.id}
+                        type="button"
                         onClick={() => scrollToSection(item.id)}
-                        className="group flex items-center gap-3 py-1 pl-4 pr-1 transition-all duration-300 rounded-full hover:bg-black/5 dark:hover:bg-white/5"
+                        className="group flex items-center gap-2.5 py-1 pl-3 pr-1 transition-colors rounded-lg hover:bg-zinc-200/60 dark:hover:bg-zinc-800/70 cursor-pointer"
                         aria-label={`Scroll to ${item.label}`}
                     >
-                        <span className={`text-xs font-bold transition-all duration-300 whitespace-nowrap ${
-                            isActive 
-                            ? 'opacity-100 text-green-500' 
-                            : 'opacity-0 group-hover:opacity-60 text-gray-900 dark:text-white'
-                        }`}>
+                        <span
+                            className={`text-xs font-medium transition-opacity duration-200 whitespace-nowrap ${
+                                isActive
+                                    ? 'opacity-100 text-emerald-600 dark:text-emerald-400'
+                                    : 'opacity-0 group-hover:opacity-80 text-zinc-700 dark:text-zinc-300'
+                            }`}
+                        >
                             {item.label}
                         </span>
-                        
-                        <div className={`w-2.5 h-2.5 rounded-full transition-all duration-300 border-2 ${
-                            isActive 
-                            ? 'bg-green-500 border-green-500 scale-125' 
-                            : 'bg-transparent border-gray-400 dark:border-gray-600 group-hover:border-green-500'
-                        }`} />
+
+                        <div
+                            className={`w-2 h-2 rounded-full transition-colors duration-200 border ${
+                                isActive
+                                    ? 'bg-emerald-600 dark:bg-emerald-400 border-emerald-600 dark:border-emerald-400'
+                                    : 'bg-transparent border-zinc-400 dark:border-zinc-600 group-hover:border-emerald-600 dark:group-hover:border-emerald-400'
+                            }`}
+                        />
                     </button>
                 );
             })}

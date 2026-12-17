@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Github, Sun, Moon, Menu, X } from 'lucide-react';
 
@@ -10,14 +10,24 @@ interface NavigationProps {
 const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const sentinelRef = useRef<HTMLDivElement>(null);
     const location = useLocation();
 
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const sentinel = sentinelRef.current;
+        if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry) {
+                    setIsScrolled(!entry.isIntersecting);
+                }
+            },
+            { threshold: 0 }
+        );
+
+        observer.observe(sentinel);
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {
@@ -32,78 +42,110 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
         }
     }, [location]);
 
-    const navItems = ['Home', 'About', 'Stack', 'Projects', 'Contact'];
+    const navItems = ['Home', 'Recognition', 'Contributions', 'Projects', 'About', 'Stack', 'Contact'];
 
     return (
-        <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md border-b border-gray-200 dark:border-white/5 py-3' : 'bg-transparent py-5'}`}>
-            <div className="container mx-auto px-6 flex justify-between items-center">
-                <Link to="/" className="text-2xl font-bold text-gray-900 dark:text-white" onClick={() => setIsMenuOpen(false)}>
-                    Bayuu<span className="text-green-600 dark:text-green-400">Permana</span>
-                </Link>
-                
-                <div className="hidden md:flex gap-4 text-sm font-medium text-gray-500 dark:text-gray-400 items-center">
-                    {[
-                        { name: 'Home', path: '/' },
-                        { name: 'Blog', path: '/blog' }
-                    ].map((item) => {
-                        const isActive = item.path === '/' 
-                            ? location.pathname === '/' 
-                            : location.pathname.startsWith(item.path);
-                        
-                        return (
-                            <Link
-                                key={item.name}
-                                to={item.path}
-                                className={`px-4 py-2 rounded-lg transition-all uppercase tracking-wider text-xs hover:bg-gray-100 dark:hover:bg-white/5 hover:text-green-500 dark:hover:text-green-400 ${
-                                    isActive ? 'text-green-500 bg-gray-50 dark:bg-white/5' : ''
-                                }`}
-                            >
-                                {item.name}
-                            </Link>
-                        );
-                    })}
-                </div>
-
-                <div className="flex items-center gap-4">
-                    <button
-                        onClick={toggleTheme}
-                        className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors text-gray-600 dark:text-gray-400"
-                        aria-label="Toggle theme"
+        <>
+            <div
+                ref={sentinelRef}
+                aria-hidden="true"
+                className="absolute top-0 left-0 h-12 w-full pointer-events-none"
+            />
+            <nav
+                className={`fixed top-0 left-0 w-full z-50 transition-colors duration-200 ${
+                    isScrolled
+                        ? 'bg-[#fafafa]/95 dark:bg-[#09090b]/95 border-b border-zinc-200 dark:border-zinc-800 py-3'
+                        : 'bg-transparent py-4'
+                }`}
+            >
+                <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                    <Link
+                        to="/"
+                        className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap"
+                        onClick={() => setIsMenuOpen(false)}
                     >
-                        {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                    </button>
-                    <a
-                        href="https://github.com/BayuuPermana"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="hidden sm:flex px-4 py-1.5 bg-gray-900 dark:bg-white/10 text-white dark:text-white hover:bg-gray-800 dark:hover:bg-white/20 rounded-full text-xs font-medium transition-all backdrop-blur-sm border border-transparent dark:border-white/10 items-center gap-2"
-                    >
-                        <Github size={14} />
-                        <span>GitHub</span>
-                    </a>
-                    <button className="md:hidden text-gray-600 dark:text-gray-400" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                        {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                    </button>
-                </div>
-            </div>
+                        Bayuu<span className="text-emerald-600 dark:text-emerald-400">Permana</span>
+                    </Link>
 
-            {/* Mobile Menu */}
-            {isMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-white/5 py-4 px-6 flex flex-col gap-4">
-                    {navItems.map((item) => (
-                        <Link
-                            key={item}
-                            to={`/#${item.toLowerCase()}`}
-                            onClick={() => setIsMenuOpen(false)}
-                            className="text-left py-2 hover:text-green-500 dark:hover:text-green-400 transition-colors uppercase tracking-wider text-xs font-medium"
+                    <div className="hidden md:flex gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 items-center">
+                        {[
+                            { name: 'Home', path: '/' },
+                            { name: 'Blog', path: '/blog' },
+                        ].map((item) => {
+                            const isActive =
+                                item.path === '/'
+                                    ? location.pathname === '/'
+                                    : location.pathname.startsWith(item.path);
+
+                            return (
+                                <Link
+                                    key={item.name}
+                                    to={item.path}
+                                    className={`px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap hover:bg-zinc-200/60 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 ${
+                                        isActive
+                                            ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-200/70 dark:bg-zinc-900'
+                                            : ''
+                                    }`}
+                                >
+                                    {item.name}
+                                </Link>
+                            );
+                        })}
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                        <button
+                            type="button"
+                            onClick={toggleTheme}
+                            className="p-2 rounded-lg border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 active:scale-[0.98] transition-transform text-zinc-600 dark:text-zinc-400 cursor-pointer"
+                            aria-label="Toggle theme"
                         >
-                            {item}
-                        </Link>
-                    ))}
-                    <Link to="/blog" className="py-2 hover:text-green-500 dark:hover:text-green-400 transition-colors uppercase tracking-wider text-xs font-medium" onClick={() => setIsMenuOpen(false)}>Blog</Link>
+                            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                        </button>
+                        <a
+                            href="https://github.com/BayuuPermana"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="hidden sm:inline-flex px-3.5 py-2 bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 active:scale-[0.98] rounded-lg text-xs font-medium transition-transform items-center gap-2 whitespace-nowrap"
+                        >
+                            <Github size={14} />
+                            <span>GitHub</span>
+                        </a>
+                        <button
+                            type="button"
+                            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                            className="md:hidden p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        >
+                            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                        </button>
+                    </div>
                 </div>
-            )}
-        </nav>
+
+                {/* Mobile Menu */}
+                {isMenuOpen && (
+                    <div className="md:hidden absolute top-full left-0 w-full bg-[#fafafa] dark:bg-[#09090b] border-b border-zinc-200 dark:border-zinc-800 py-4 px-6 flex flex-col gap-2">
+                        {navItems.map((item) => (
+                            <Link
+                                key={item}
+                                to={`/#${item.toLowerCase()}`}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="text-left py-2 text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm font-medium"
+                            >
+                                {item}
+                            </Link>
+                        ))}
+                        <Link
+                            to="/blog"
+                            className="py-2 text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors text-sm font-medium"
+                            onClick={() => setIsMenuOpen(false)}
+                        >
+                            Blog
+                        </Link>
+                    </div>
+                )}
+            </nav>
+        </>
     );
 };
 

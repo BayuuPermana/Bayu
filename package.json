@@ -31,6 +31,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@tailwindcss/typography": "^0.5.19",
     "@types/react-syntax-highlighter": "^15.5.13",
     "lucide-react": "^0.562.0",

@@ -8,17 +8,17 @@ const BlogList = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const allPosts = getAllPosts();
 
-    const filteredPosts = allPosts.filter(post => {
+    const filteredPosts = allPosts.filter((post) => {
         const query = searchQuery.toLowerCase();
         return (
             post.data.title.toLowerCase().includes(query) ||
             post.data.description.toLowerCase().includes(query) ||
-            post.data.tags.some(tag => tag.toLowerCase().includes(query))
+            post.data.tags.some((tag) => tag.toLowerCase().includes(query))
         );
     });
 
     return (
-        <div className="min-h-screen pt-24 pb-12 px-6">
+        <div className="min-h-[100dvh] pt-24 pb-12 px-6">
             <SEO
                 title="Blog"
                 description="Thoughts, tutorials, and other digital artifacts from Bayu Permana."
@@ -26,26 +26,29 @@ const BlogList = () => {
             />
             <div className="container mx-auto max-w-4xl">
                 <header className="mb-12">
-                    <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent mb-4 pb-2 leading-tight">
+                    <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 leading-tight">
                         Blog
                     </h1>
-                    <p className="text-gray-600 dark:text-gray-400 text-lg mb-8">
-                        Thoughts, tutorials, and other digital artifacts.
+                    <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-8">
+                        Engineering notes, tutorials, and technical write-ups.
                     </p>
 
                     <div className="relative max-w-md">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
                         <input
                             type="text"
+                            aria-label="Search blog posts"
                             placeholder="Search posts, tags, or topics..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-12 pr-10 py-3 rounded-2xl bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 focus:border-green-500/50 dark:focus:border-green-400/50 outline-none transition-all duration-300"
+                            className="w-full pl-11 pr-10 py-2.5 rounded-lg bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 focus:border-emerald-600 dark:focus:border-emerald-400 outline-none transition-colors text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500"
                         />
                         {searchQuery && (
                             <button
+                                type="button"
+                                aria-label="Clear blog search"
                                 onClick={() => setSearchQuery('')}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 transition-colors"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 transition-colors cursor-pointer"
                             >
                                 <X size={16} />
                             </button>
@@ -54,39 +57,39 @@ const BlogList = () => {
                 </header>
 
                 {filteredPosts.length === 0 ? (
-                    <div className="p-12 text-center border-2 border-dashed border-gray-200 dark:border-white/10 rounded-3xl">
-                        <p className="text-gray-500">
-                            {searchQuery ? `No posts matching "${searchQuery}". *Belch* Try another dimension.` : 'No posts found. *Belch* Put some files in there, Morty!'}
+                    <div className="p-12 text-center border border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl bg-white dark:bg-[#111113]">
+                        <p className="text-zinc-600 dark:text-zinc-400">
+                            {searchQuery ? `No posts matching "${searchQuery}".` : 'No blog posts published yet.'}
                         </p>
                     </div>
                 ) : (
-                    <div className="grid gap-8">
+                    <div className="grid gap-6">
                         {filteredPosts.map((post) => (
                             <article
                                 key={post.slug}
-                                className="group p-6 rounded-2xl bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 hover:border-green-500/50 dark:hover:border-green-400/50 transition-all duration-300 hover:shadow-xl hover:shadow-green-500/5"
+                                className="group p-6 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 hover:border-emerald-600/50 dark:hover:border-emerald-400/50 transition-colors duration-200"
                             >
                                 <Link to={`/blog/${post.slug}`} className="block">
-                                    <div className="flex justify-between items-start mb-2">
-                                        <h2 className="text-2xl font-bold group-hover:text-green-500 dark:group-hover:text-green-400 transition-colors">
+                                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
+                                        <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-50 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                                             {post.data.title}
                                         </h2>
-                                        <time className="text-sm text-gray-500 dark:text-gray-500 whitespace-nowrap">
+                                        <time className="text-sm text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
                                             {new Date(post.data.date).toLocaleDateString('en-US', {
                                                 year: 'numeric',
                                                 month: 'long',
-                                                day: 'numeric'
+                                                day: 'numeric',
                                             })}
                                         </time>
                                     </div>
-                                    <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+                                    <p className="text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-2">
                                         {post.data.description}
                                     </p>
                                     <div className="flex flex-wrap gap-2">
-                                        {post.data.tags?.map(tag => (
+                                        {post.data.tags?.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400"
+                                                className="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800"
                                             >
                                                 #{tag}
                                             </span>

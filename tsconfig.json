@@ -8,7 +8,7 @@
     ],
     "target": "ESNext",
     "types": [
-      "bun-types",
+      "bun",
       "vite/client"
     ],
     "module": "ESNext",
