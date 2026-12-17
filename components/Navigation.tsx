@@ -61,10 +61,20 @@ const Navigation: React.FC<NavigationProps> = ({ theme, toggleTheme }) => {
                 <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
                     <Link
                         to="/"
-                        className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap"
+                        className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap"
                         onClick={() => setIsMenuOpen(false)}
                     >
-                        Bayuu<span className="text-emerald-600 dark:text-emerald-400">Permana</span>
+                        <img
+                            src={`${import.meta.env.BASE_URL}favicon.svg`}
+                            alt=""
+                            aria-hidden="true"
+                            width={28}
+                            height={28}
+                            className="w-7 h-7 rounded-md shrink-0"
+                        />
+                        <span>
+                            Bayuu<span className="text-emerald-600 dark:text-emerald-400">Permana</span>
+                        </span>
                     </Link>
 
                     <div className="hidden md:flex gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400 items-center">

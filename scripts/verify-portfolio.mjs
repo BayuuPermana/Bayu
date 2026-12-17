@@ -218,6 +218,14 @@ async function runStaticChecks() {
     fs.existsSync(path.join(ROOT_DIR, 'public/recognition/gemini-arena-entry.jpg')),
     'Missing public/recognition/gemini-arena-entry.jpg'
   );
+  for (const brandAsset of [
+    'public/favicon.svg',
+    'public/favicon-32x32.png',
+    'public/apple-touch-icon.png',
+    'public/og-image.png',
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT_DIR, brandAsset)), `Missing ${brandAsset}`);
+  }
 
   const uniqueIds = new Set(WORKS.map((w) => w.id));
   assert.equal(uniqueIds.size, 34, 'Duplicate work IDs detected in WORKS');
@@ -345,6 +353,15 @@ async function runStaticChecks() {
   assert.ok(blogHtmlExists, 'dist blog HTML page is missing');
 
   const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  assert.ok(
+    indexHtml.includes('/Bayu/favicon.svg'),
+    'dist/index.html is missing /Bayu/favicon.svg'
+  );
+  assert.equal(
+    indexHtml.includes('vite.svg'),
+    false,
+    'dist/index.html still references vite.svg'
+  );
 
   // Verify HTML_REPLICAS document markup is not embedded in dist/index.html or initial JS chunks
   const replicaDocMarkers = Object.values(HTML_REPLICAS).map((html) => {
@@ -509,14 +526,23 @@ async function verifyViewport(browser, viewportSpec, WORKS, { origin, baseUrl })
 
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
 
-  // 1. Zero horizontal overflow & zero iframes & 8 featured cards on initial load
-  const initialMetrics = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-    iframeCount: document.querySelectorAll('iframe').length,
-    cardCount: document.querySelectorAll('#projects article').length,
-    initialDark: document.documentElement.classList.contains('dark'),
-  }));
+  // 1. Zero horizontal overflow & zero iframes & 8 featured cards & navbar logo on initial load
+  const initialMetrics = await page.evaluate(() => {
+    const navLogo = document.querySelector('nav a img');
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      iframeCount: document.querySelectorAll('iframe').length,
+      cardCount: document.querySelectorAll('#projects article').length,
+      initialDark: document.documentElement.classList.contains('dark'),
+      navLogoLoaded: Boolean(navLogo && navLogo.complete && navLogo.naturalWidth > 0),
+    };
+  });
+
+  assert.ok(
+    initialMetrics.navLogoLoaded,
+    `[${viewportSpec.name}] Navbar brand logo failed to load`
+  );
 
   assert.ok(
     initialMetrics.scrollWidth <= initialMetrics.innerWidth,
